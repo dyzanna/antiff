@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA - Autoconsumo & Gourmet</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Blur Decorative Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i data-lucide="sparkles" class="brand-icon"></i>
+                <span class="brand-name">AURA</span>
+            </div>
+            
+            <nav class="categories">
+                <button class="cat-btn active" data-category="todos" id="btn-cat-todos">
+                    <i data-lucide="layout-grid"></i>
+                    <span>Todo el Menú</span>
+                </button>
+                <button class="cat-btn" data-category="entradas" id="btn-cat-entradas">
+                    <i data-lucide="soup"></i>
+                    <span>Entradas</span>
+                </button>
+                <button class="cat-btn" data-category="fuertes" id="btn-cat-fuertes">
+                    <i data-lucide="beef"></i>
+                    <span>Platos Fuertes</span>
+                </button>
+                <button class="cat-btn" data-category="postres" id="btn-cat-postres">
+                    <i data-lucide="cake"></i>
+                    <span>Postres</span>
+                </button>
+                <button class="cat-btn" data-category="bebidas" id="btn-cat-bebidas">
+                    <i data-lucide="glass-water"></i>
+                    <span>Bebidas</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="staff-toggle-btn" id="btn-toggle-staff">
+                    <i data-lucide="shield-check"></i>
+                    <span>Panel de Personal</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="welcome-text">
+                    <h1>Bienvenidos a <span class="text-gradient">AURA</span></h1>
+                    <p>Ordena de forma rápida, personalizada y directa a tu mesa.</p>
+                </div>
+                <div class="table-badge" id="table-display">
+                    <i data-lucide="map-pin"></i>
+                    <span>Mesa No Asignada</span>
+                </div>
+            </header>
+
+            <!-- Hero Banner -->
+            <section class="hero-banner" style="background-image: linear-gradient(to right, rgba(15, 15, 20, 0.95), rgba(15, 15, 20, 0.4)), url('images/hero_restaurant.png');">
+                <div class="hero-content">
+                    <span class="badge">Especial del Chef</span>
+                    <h2>Hamburguesa AURA Gourmet</h2>
+                    <p>Carne angus seleccionada, pan brioche artesanal tostado con mantequilla, queso cheddar fundido y tocino crujiente caramelizado.</p>
+                    <button class="btn btn-primary" id="btn-hero-add">
+                        <i data-lucide="plus"></i> Agregar al Pedido • S/ 38.00
+                    </button>
+                </div>
+            </section>
+
+            <!-- Menu Grid Section -->
+            <section class="menu-section">
+                <div class="section-header">
+                    <h2>Nuestra Selección</h2>
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="search-input" placeholder="Buscar plato o ingrediente...">
+                    </div>
+                </div>
+
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Dynamic Menu Items will be inserted here by JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Cart Panel -->
+        <aside class="cart-panel">
+            <div class="cart-header">
+                <h3>Mi Pedido</h3>
+                <span class="cart-count" id="cart-count-badge">0 items</span>
+            </div>
+
+            <!-- Empty Cart State -->
+            <div class="cart-empty" id="cart-empty-state">
+                <i data-lucide="shopping-bag" class="empty-icon"></i>
+                <p>Tu carrito está vacío</p>
+                <span>¡Selecciona algunos platos deliciosos para comenzar!</span>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div class="cart-items" id="cart-items-container" style="display: none;">
+                <!-- Dynamic Cart Items will be inserted here by JS -->
+            </div>
+
+            <!-- Cart Footer (Sticky Summary) -->
+            <div class="cart-footer" id="cart-footer-summary" style="display: none;">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">S/ 0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>IGV (18%)</span>
+                    <span id="cart-tax">S/ 0.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span id="cart-total">S/ 0.00</span>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="btn-checkout-trigger">
+                    <span>Proceder al Pago</span>
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal: Checkout / Confirmar Mesa y Pago -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="btn-close-checkout">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="modal-header">
+                <h2>Confirmar Pedido</h2>
+                <p>Completa la información para enviar tu pedido directamente a la cocina.</p>
+            </div>
+            
+            <form id="checkout-form" class="checkout-form">
+                <!-- Select Table -->
+                <div class="form-group">
+                    <label for="table-select">Selecciona tu Mesa</label>
+                    <div class="table-selector-grid">
+                        <!-- Generar mesas dinámicamente -->
+                        <input type="radio" name="table_num" value="1" id="t1" required checked>
+                        <label for="t1" class="table-option">Mesa 1</label>
+                        
+                        <input type="radio" name="table_num" value="2" id="t2">
+                        <label for="t2" class="table-option">Mesa 2</label>
+                        
+                        <input type="radio" name="table_num" value="3" id="t3">
+                        <label for="t3" class="table-option">Mesa 3</label>
+                        
+                        <input type="radio" name="table_num" value="4" id="t4">
+                        <label for="t4" class="table-option">Mesa 4</label>
+                        
+                        <input type="radio" name="table_num" value="5" id="t5">
+                        <label for="t5" class="table-option">Mesa 5</label>
+                        
+                        <input type="radio" name="table_num" value="6" id="t6">
+                        <label for="t6" class="table-option">Mesa 6</label>
+                    </div>
+                </div>
+
+                <!-- Select Payment Method -->
+                <div class="form-group">
+                    <label>Método de Pago</label>
+                    <div class="payment-selector">
+                        <input type="radio" name="payment_method" value="card" id="pay-card" required checked>
+                        <label for="pay-card" class="payment-option">
+                            <i data-lucide="credit-card"></i>
+                            <span>Tarjeta (P.O.S. en mesa)</span>
+                        </label>
+
+                        <input type="radio" name="payment_method" value="cash" id="pay-cash">
+                        <label for="pay-cash" class="payment-option">
+                            <i data-lucide="banknote"></i>
+                            <span>Efectivo</span>
+                        </label>
+
+                        <input type="radio" name="payment_method" value="digital" id="pay-digital">
+                        <label for="pay-digital" class="payment-option">
+                            <i data-lucide="qr-code"></i>
+                            <span>Yape / Plin</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-checkout">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-order">
+                        <i data-lucide="check-circle-2"></i> Confirmar y Cocinar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Order Status / Seguimiento de Pedido -->
+    <div class="modal-overlay" id="status-modal">
+        <div class="modal-card status-card">
+            <div class="modal-header text-center">
+                <div class="pulse-loader">
+                    <i data-lucide="chef-hat" id="status-icon-main"></i>
+                </div>
+                <h2 id="status-title">Preparando tu Pedido</h2>
+                <p>Orden <span id="status-order-id" class="text-highlight">#0000</span> • Mesa <span id="status-table-id" class="text-highlight">--</span></p>
+            </div>
+
+            <!-- Custom Progress Timeline -->
+            <div class="timeline">
+                <div class="timeline-step" id="step-received">
+                    <div class="step-icon"><i data-lucide="clipboard-list"></i></div>
+                    <div class="step-content">
+                        <h4>Recibido</h4>
+                        <p>Hemos registrado tu pedido.</p>
+                    </div>
+                </div>
+                <div class="timeline-step" id="step-cooking">
+                    <div class="step-icon"><i data-lucide="flame"></i></div>
+                    <div class="step-content">
+                        <h4>En Cocina</h4>
+                        <p>El chef está preparando tu plato.</p>
+                    </div>
+                </div>
+                <div class="timeline-step" id="step-ready">
+                    <div class="step-icon"><i data-lucide="bell"></i></div>
+                    <div class="step-content">
+                        <h4>Listo</h4>
+                        <p>El pedido está listo para ser servido.</p>
+                    </div>
+                </div>
+                <div class="timeline-step" id="step-delivered">
+                    <div class="step-icon"><i data-lucide="utensils"></i></div>
+                    <div class="step-content">
+                        <h4>Entregado</h4>
+                        <p>¡Buen provecho!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="estimated-time">
+                <span>Tiempo aproximado de entrega:</span>
+                <strong id="eta-timer">15:00 min</strong>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-block" id="btn-close-status">Seguir Explorando el Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Staff/Admin Dashboard -->
+    <div class="modal-overlay" id="staff-modal">
+        <div class="modal-card staff-card-wide">
+            <button class="modal-close" id="btn-close-staff">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="modal-header">
+                <h2>Panel de Control del Personal (Cocina y Mozos)</h2>
+                <p>Gestión interna de pedidos en curso de manera manual para demostraciones rápidas.</p>
+            </div>
+
+            <div class="staff-dashboard-grid">
+                <div class="orders-column">
+                    <h3>Pedidos Activos</h3>
+                    <div class="orders-list" id="staff-orders-list">
+                        <!-- Dynamic orders will load here -->
+                        <div class="no-orders-message">No hay pedidos registrados aún.</div>
+                    </div>
+                </div>
+
+                <div class="order-detail-pane" id="staff-detail-pane">
+                    <div class="no-selection-message">
+                        <i data-lucide="info"></i>
+                        <p>Selecciona un pedido de la lista para ver los detalles y actualizar su estado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Entrypoint -->
+    <script src="app.js"></script>
+</body>
+</html>
